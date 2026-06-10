@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kakehashi Works — Digital Systems for Industry & Community</title>
+<meta name="description" content="Kakehashi Works builds AI-powered digital systems for manufacturing, community, and education — bridging Japan and Southeast Asia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Sans+JP:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* Light palette */
+  --bg:       #F8FAFC;
+  --bg2:      #F1F5F9;
+  --white:    #FFFFFF;
+  --surface:  #FFFFFF;
+  --surf2:    #F8FAFC;
+  --border:   #E2E8F0;
+  --border2:  #CBD5E1;
+
+  /* Ink */
+  --ink:      #0F172A;
+  --soft:     #334155;
+  --muted:    #64748B;
+  --faint:    #94A3B8;
+
+  /* Brand accent — deep indigo + electric teal */
+  --indigo:   #4F46E5;
+  --indigo2:  #6366F1;
+  --teal:     #0D9488;
+  --teal2:    #14B8A6;
+  --lime:     #65A30D;
+  --amber:    #D97706;
+  --rose:     #E11D48;
+  --violet:   #7C3AED;
+  --sky:      #0284C7;
+  --emerald:  #059669;
+
+  --font:   'Plus Jakarta Sans', sans-serif;
+  --fontjp: 'Noto Sans JP', sans-serif;
+  --mono:   'JetBrains Mono', monospace;
+  --r:      12px;
+  --r2:     20px;
+  --r3:     28px;
+
+  --shadow-sm: 0 1px 3px rgba(15,23,42,.06), 0 1px 2px rgba(15,23,42,.04);
+  --shadow:    0 4px 16px rgba(15,23,42,.08), 0 2px 4px rgba(15,23,42,.04);
+  --shadow-lg: 0 12px 40px rgba(15,23,42,.1), 0 4px 8px rgba(15,23,42,.05);
+  --shadow-xl: 0 24px 64px rgba(15,23,42,.12), 0 8px 16px rgba(15,23,42,.06);
+}
+
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(79,70,229,.15);color:var(--indigo)}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;height:64px;
+  display:flex;align-items:center;
+  background:rgba(248,250,252,.92);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow .3s;
+}
+nav.scrolled{box-shadow:var(--shadow)}
+.nav-in{max-width:1160px;margin:0 auto;padding:0 28px;width:100%;display:flex;justify-content:space-between;align-items:center}
+
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-mark{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--indigo),var(--teal));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:.75rem;font-weight:500;color:#fff;
+  box-shadow:0 2px 8px rgba(79,70,229,.3);
+  flex-shrink:0;
+}
+.nav-name{font-size:1rem;font-weight:800;color:var(--ink);letter-spacing:-.4px}
+.nav-name span{color:var(--teal)}
+.nav-sub{font-family:var(--fontjp);font-size:.52rem;color:var(--faint);display:block;margin-top:1px}
+
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:.82rem;font-weight:500;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--indigo)}
+.nav-btn{
+  background:var(--indigo);color:#fff;
+  font-family:var(--font);font-weight:700;font-size:.8rem;
+  padding:9px 20px;border-radius:10px;border:none;cursor:pointer;
+  transition:background .2s,transform .15s,box-shadow .2s;
+  box-shadow:0 2px 8px rgba(79,70,229,.25);
+}
+.nav-btn:hover{background:var(--indigo2);transform:translateY(-1px);box-shadow:0 4px 16px rgba(79,70,229,.35)}
+
+/* ── HERO ── */
+.hero{
+  padding:140px 0 100px;position:relative;overflow:hidden;
+  background:var(--white);
+}
+/* Subtle grid pattern */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:64px 64px;opacity:.4;pointer-events:none;
+}
+/* Gradient fade at bottom */
+.hero::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:200px;
+  background:linear-gradient(transparent,var(--white));pointer-events:none;
+}
+/* Color blobs */
+.blob{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;animation:blobDrift 14s ease-in-out infinite}
+.blob-1{width:480px;height:480px;background:radial-gradient(circle,rgba(79,70,229,.12),transparent 70%);top:-80px;right:5%;animation-delay:0s}
+.blob-2{width:360px;height:360px;background:radial-gradient(circle,rgba(13,148,136,.1),transparent 70%);bottom:-60px;left:5%;animation-delay:-5s}
+@keyframes blobDrift{
+  0%,100%{transform:translate(0,0) scale(1)}
+  40%{transform:translate(24px,-16px) scale(1.04)}
+  70%{transform:translate(-16px,20px) scale(.97)}
+}
+.hero-in{max-width:1160px;margin:0 auto;padding:0 28px;position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+
+/* Left */
+.hero-pill{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(79,70,229,.07);border:1px solid rgba(79,70,229,.18);
+  border-radius:99px;padding:5px 14px 5px 5px;margin-bottom:28px;
+  animation:fadeUp .5s ease both;
+}
+.pill-ico{
+  width:22px;height:22px;border-radius:99px;
+  background:linear-gradient(135deg,var(--indigo),var(--teal));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:.56rem;font-weight:500;color:#fff;
+}
+.pill-t{font-size:.75rem;font-weight:600;color:var(--indigo)}
+.pill-sep{width:1px;height:12px;background:rgba(79,70,229,.2)}
+.pill-jp{font-family:var(--fontjp);font-size:.68rem;color:var(--muted)}
+
+.hero-h{
+  font-size:clamp(2.8rem,5.5vw,4.4rem);font-weight:800;
+  color:var(--ink);line-height:1.06;letter-spacing:-2px;
+  margin-bottom:18px;animation:fadeUp .5s .08s ease both;
+}
+.grad-text{
+  background:linear-gradient(135deg,var(--indigo) 0%,var(--teal) 50%,var(--lime) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  background-size:200%;animation:gradShift 5s ease-in-out infinite;
+}
+@keyframes gradShift{0%,100%{background-position:0%}50%{background-position:100%}}
+
+.hero-h-jp{
+  font-family:var(--fontjp);font-size:clamp(.9rem,1.6vw,1.1rem);
+  color:var(--faint);font-weight:300;margin-bottom:22px;
+  animation:fadeUp .5s .14s ease both;
+}
+.hero-desc{
+  font-size:1rem;color:var(--soft);line-height:1.8;margin-bottom:8px;
+  animation:fadeUp .5s .2s ease both;
+}
+.hero-desc-jp{
+  font-family:var(--fontjp);font-size:.82rem;color:var(--muted);
+  line-height:1.9;margin-bottom:36px;animation:fadeUp .5s .24s ease both;
+}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp .5s .3s ease both}
+.btn-main{
+  background:var(--indigo);color:#fff;font-family:var(--font);font-weight:700;font-size:.9rem;
+  padding:13px 26px;border-radius:var(--r);border:none;cursor:pointer;
+  transition:background .2s,transform .15s,box-shadow .2s;
+  box-shadow:0 4px 16px rgba(79,70,229,.28);
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-main:hover{background:var(--indigo2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,70,229,.4)}
+.btn-out{
+  background:var(--white);color:var(--ink);font-family:var(--font);font-weight:600;font-size:.9rem;
+  padding:13px 24px;border-radius:var(--r);border:1px solid var(--border2);cursor:pointer;
+  transition:all .2s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-out:hover{border-color:var(--indigo);color:var(--indigo);box-shadow:var(--shadow-sm)}
+
+/* Right — stats card */
+.hero-right{animation:fadeUp .5s .36s ease both}
+.hero-card{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--r3);
+  padding:32px;box-shadow:var(--shadow-xl);
+}
+.hc-label{font-family:var(--mono);font-size:.62rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:20px}
+.hc-stats{display:flex;flex-direction:column;gap:1px;border-radius:var(--r);overflow:hidden;background:var(--border);margin-bottom:20px}
+.hc-stat{
+  background:var(--white);padding:16px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .2s;
+}
+.hc-stat:hover{background:var(--bg2)}
+.hc-stat-left{display:flex;align-items:center;gap:10px}
+.hc-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.hc-stat-name{font-size:.82rem;font-weight:600;color:var(--soft)}
+.hc-stat-jp{font-family:var(--fontjp);font-size:.68rem;color:var(--faint);margin-top:1px}
+.hc-stat-val{font-family:var(--mono);font-size:1.1rem;font-weight:500}
+.hc-note{font-family:var(--fontjp);font-size:.7rem;color:var(--faint);text-align:center;line-height:1.7}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* ── MARQUEE ── */
+.marquee-band{
+  background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:12px 0;overflow:hidden;
+}
+.m-track{display:flex;gap:40px;white-space:nowrap;animation:scroll 28s linear infinite;width:max-content}
+.marquee-band:hover .m-track{animation-play-state:paused}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.m-chip{display:inline-flex;align-items:center;gap:7px;font-size:.75rem;font-weight:600;color:var(--muted)}
+.m-chip-dot{width:5px;height:5px;border-radius:50%}
+
+/* ── SECTION ── */
+.section{padding:96px 0}
+.section--alt{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.container{max-width:1160px;margin:0 auto;padding:0 28px}
+
+.s-eye{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:.65rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:12px;
+}
+.s-eye::before{content:'';width:18px;height:1.5px;background:var(--teal);border-radius:2px}
+.s-h{font-size:clamp(1.8rem,3.2vw,2.6rem);font-weight:800;letter-spacing:-1px;color:var(--ink);line-height:1.15;margin-bottom:6px}
+.s-h-jp{font-family:var(--fontjp);font-size:clamp(.9rem,1.5vw,1.05rem);color:var(--faint);font-weight:300;margin-bottom:12px;letter-spacing:.02em}
+.s-p{font-size:.92rem;color:var(--soft);line-height:1.8;max-width:560px}
+.s-p-jp{font-family:var(--fontjp);font-size:.78rem;color:var(--muted);margin-top:4px;line-height:1.9;max-width:560px}
+
+/* ── PRODUCT GRID ── */
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px}
+
+.pc{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--r2);
+  padding:28px;display:flex;flex-direction:column;
+  transition:transform .3s cubic-bezier(.34,1.4,.64,1),border-color .25s,box-shadow .25s;
+  position:relative;overflow:hidden;
+}
+.pc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--pc-color,var(--indigo));border-radius:0;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.34,1.4,.64,1)}
+.pc:hover{transform:translateY(-5px);border-color:var(--pc-color,var(--indigo));box-shadow:0 12px 40px rgba(15,23,42,.1),0 0 0 1px var(--pc-color,var(--indigo))}
+.pc:hover::before{transform:scaleX(1)}
+
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.pc-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:var(--bg2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:1.25rem;
+  transition:all .25s;
+}
+.pc:hover .pc-icon{background:color-mix(in srgb,var(--pc-color,var(--indigo)) 10%,transparent);border-color:var(--pc-color,var(--indigo))}
+.pc-langs{display:flex;gap:4px;flex-wrap:wrap}
+.pc-lang{font-family:var(--mono);font-size:.58rem;padding:2px 6px;border-radius:4px;background:var(--bg2);border:1px solid var(--border);color:var(--muted)}
+
+.pc-seg{
+  font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--pc-color,var(--indigo));margin-bottom:8px;
+  display:flex;align-items:center;gap:6px;font-family:var(--mono);
+}
+.pc-seg::before{content:'';width:12px;height:1.5px;background:var(--pc-color,var(--indigo));border-radius:2px}
+
+.pc-name{font-size:1.05rem;font-weight:800;color:var(--ink);margin-bottom:3px;letter-spacing:-.3px}
+.pc-name-jp{font-family:var(--fontjp);font-size:.7rem;color:var(--muted);margin-bottom:12px}
+.pc-desc{font-size:.82rem;color:var(--soft);line-height:1.72;flex:1}
+.pc-desc-jp{font-family:var(--fontjp);font-size:.71rem;color:var(--muted);margin-top:6px;line-height:1.8}
+
+.pc-foot{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pc-price-main{font-family:var(--mono);font-size:.88rem;font-weight:500;color:var(--ink)}
+.pc-price-sub{font-family:var(--fontjp);font-size:.62rem;color:var(--muted);margin-top:2px}
+.pc-btn{
+  font-family:var(--font);font-size:.75rem;font-weight:700;
+  padding:8px 16px;border-radius:8px;border:1px solid var(--border);
+  background:var(--bg2);color:var(--soft);cursor:pointer;
+  transition:all .22s;white-space:nowrap;
+}
+.pc:hover .pc-btn{background:var(--pc-color,var(--indigo));color:#fff;border-color:var(--pc-color,var(--indigo));box-shadow:0 4px 12px color-mix(in srgb,var(--pc-color,var(--indigo)) 30%,transparent)}
+
+/* Featured */
+.pc--feat{grid-column:1 / -1;flex-direction:row;gap:40px;align-items:center;padding:36px 40px}
+.pc--feat .pc-body{flex:1}
+.feat-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(79,70,229,.08);border:1px solid rgba(79,70,229,.2);
+  border-radius:99px;padding:4px 12px;margin-bottom:14px;
+  font-size:.68rem;font-weight:700;color:var(--indigo);letter-spacing:.04em;
+}
+.feat-badge .fd{width:6px;height:6px;background:var(--indigo);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+.pc-visual{
+  width:220px;flex-shrink:0;
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);
+  padding:20px;display:flex;flex-direction:column;gap:0;box-shadow:var(--shadow-sm);
+}
+.vs{padding:14px 0;text-align:center}
+.vs-val{font-family:var(--mono);font-size:2rem;font-weight:500;line-height:1}
+.vs-lbl{font-size:.68rem;color:var(--soft);margin-top:4px;font-weight:500}
+.vs-jp{font-family:var(--fontjp);font-size:.6rem;color:var(--muted);margin-top:2px}
+.vs-div{height:1px;background:var(--border)}
+
+/* ── WHO ── */
+.who-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:52px}
+.wc{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--r2);
+  padding:28px;display:flex;gap:18px;
+  transition:border-color .25s,box-shadow .25s,transform .25s;
+}
+.wc:hover{border-color:var(--border2);box-shadow:var(--shadow);transform:translateY(-3px)}
+.wc-ico{
+  width:48px;height:48px;border-radius:14px;flex-shrink:0;
+  background:var(--bg2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+  transition:border-color .25s;
+}
+.wc:hover .wc-ico{border-color:var(--teal);background:rgba(13,148,136,.06)}
+.wc-title{font-size:.92rem;font-weight:700;color:var(--ink);margin-bottom:3px}
+.wc-title-jp{font-family:var(--fontjp);font-size:.68rem;color:var(--muted);margin-bottom:10px}
+.wc-desc{font-size:.82rem;color:var(--soft);line-height:1.7}
+.wc-desc-jp{font-family:var(--fontjp);font-size:.72rem;color:var(--muted);margin-top:5px;line-height:1.8}
+
+/* ── CONTACT ── */
+.contact-wrap{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--r3);
+  padding:64px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;
+  box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
+}
+.contact-wrap::before{
+  content:'';position:absolute;top:0;right:0;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(79,70,229,.06),transparent 70%);pointer-events:none;
+}
+.c-h{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;letter-spacing:-1px;color:var(--ink);line-height:1.18;margin-bottom:6px}
+.c-h em{font-style:normal;background:linear-gradient(135deg,var(--indigo),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.c-h-jp{font-family:var(--fontjp);font-size:clamp(.85rem,1.4vw,1rem);color:var(--faint);font-weight:300;margin-bottom:20px;letter-spacing:.02em}
+.c-sub{font-size:.88rem;color:var(--soft);line-height:1.8;margin-bottom:6px}
+.c-sub-jp{font-family:var(--fontjp);font-size:.78rem;color:var(--muted);margin-bottom:32px;line-height:1.9}
+.c-items{display:flex;flex-direction:column;gap:12px}
+.c-item{display:flex;align-items:center;gap:12px;font-size:.84rem;color:var(--soft);transition:color .2s;cursor:default}
+.c-item a{transition:color .2s}
+.c-item:hover,.c-item a:hover{color:var(--indigo)}
+.c-ico{
+  width:38px;height:38px;border-radius:10px;flex-shrink:0;
+  background:var(--bg2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:.95rem;
+  transition:all .2s;
+}
+.c-item:hover .c-ico{border-color:var(--indigo);background:rgba(79,70,229,.07)}
+
+.c-form{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:32px}
+.cf-title{font-size:1rem;font-weight:800;color:var(--ink);margin-bottom:2px}
+.cf-sub{font-family:var(--fontjp);font-size:.68rem;color:var(--muted);margin-bottom:24px}
+.f-row{margin-bottom:14px}
+.f-lbl{display:block;font-size:.72rem;font-weight:600;color:var(--soft);margin-bottom:5px}
+.f-lbl .jp{font-family:var(--fontjp);font-size:.64rem;color:var(--muted);margin-left:4px;font-weight:400}
+.f-inp{
+  width:100%;padding:11px 14px;
+  background:var(--white);border:1px solid var(--border);border-radius:var(--r);
+  font-family:var(--font);font-size:.85rem;color:var(--ink);
+  transition:border-color .2s,box-shadow .2s;
+}
+.f-inp::placeholder{color:var(--faint)}
+.f-inp:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px rgba(79,70,229,.1)}
+.f-sel{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a3b8' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.f-sub{
+  width:100%;padding:13px;margin-top:6px;
+  background:var(--indigo);color:#fff;
+  font-family:var(--font);font-size:.9rem;font-weight:700;
+  border:none;border-radius:var(--r);cursor:pointer;
+  transition:background .2s,transform .15s,box-shadow .2s;
+  box-shadow:0 4px 16px rgba(79,70,229,.25);
+}
+.f-sub:hover{background:var(--indigo2);transform:translateY(-1px);box-shadow:0 6px 24px rgba(79,70,229,.35)}
+.f-note{font-family:var(--fontjp);font-size:.65rem;color:var(--muted);text-align:center;margin-top:8px}
+.f-ok{display:none;text-align:center;padding:24px 0}
+.f-ok .ico{font-size:2.5rem;margin-bottom:10px}
+.f-ok h3{font-size:1rem;font-weight:800;color:var(--emerald);margin-bottom:4px}
+.f-ok p{font-size:.82rem;color:var(--soft)}
+.f-ok .jp{font-family:var(--fontjp);font-size:.75rem;color:var(--muted);margin-top:3px}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:40px 0}
+.foot-in{max-width:1160px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.foot-logo{display:flex;align-items:center;gap:10px}
+.foot-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--indigo),var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.7rem;color:#fff}
+.foot-name{font-size:.95rem;font-weight:800;color:#fff}
+.foot-name span{color:var(--teal2)}
+.foot-sub{font-family:var(--fontjp);font-size:.56rem;color:rgba(255,255,255,.3);margin-top:2px}
+.foot-copy{font-size:.7rem;color:rgba(255,255,255,.3)}
+.foot-links{display:flex;gap:20px}
+.foot-links a{font-size:.75rem;color:rgba(255,255,255,.4);transition:color .2s}
+.foot-links a:hover{color:rgba(255,255,255,.8)}
+
+/* ── SCROLL REVEAL ── */
+.sr{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.sr.in{opacity:1;transform:none}
+.d1{transition-delay:.07s}.d2{transition-delay:.14s}.d3{transition-delay:.21s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .hero-in{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .prod-grid{grid-template-columns:1fr 1fr}
+  .pc--feat{flex-direction:column;grid-column:auto}
+  .pc--feat .pc-visual{width:100%}
+  .who-grid{grid-template-columns:1fr}
+  .contact-wrap{grid-template-columns:1fr;padding:36px 28px;gap:40px}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .prod-grid{grid-template-columns:1fr}
+  .hero-h{letter-spacing:-1.5px}
+}
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-in">
+    <div class="nav-logo">
+      <div class="nav-mark">KW</div>
+      <div>
+        <div class="nav-name">Kakehashi<span> Works</span></div>
+        <div class="nav-sub">橋渡し · Digital Systems</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#products">Products</a>
+      <a href="#who">Who We Serve</a>
+      <a href="#contact">Contact</a>
+      <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Start a Project →</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-in">
+    <div class="hero-left">
+      <div class="hero-pill">
+        <div class="pill-ico">KW</div>
+        <span class="pill-t">Japan-based Builder</span>
+        <div class="pill-sep"></div>
+        <span class="pill-jp">日本拠点 · 6 Products</span>
+      </div>
+      <h1 class="hero-h">
+        Digital systems<br>
+        for the <span class="grad-text">real world.</span>
+      </h1>
+      <p class="hero-h-jp">現実の課題に向き合う、デジタルシステム。</p>
+      <p class="hero-desc">From precision manufacturing quality control to community financial management — I build systems that are actually used, not just prototyped. Built from Japan, for the world.</p>
+      <p class="hero-desc-jp">製造業の現場から、コミュニティ運営まで — 実際に使われるシステムを日本から構築します。</p>
+      <div class="hero-ctas">
+        <button class="btn-main" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+          Explore Products
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </button>
+        <button class="btn-out" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Start a Project</button>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hc-label">Live Products Overview · 稼働中プロダクト</div>
+        <div class="hc-stats">
+          <div class="hc-stat">
+            <div class="hc-stat-left">
+              <div class="hc-dot" style="background:var(--indigo)"></div>
+              <div><div class="hc-stat-name">QFlow</div><div class="hc-stat-jp">品質管理 · Manufacturing</div></div>
+            </div>
+            <div class="hc-stat-val" style="color:var(--indigo)">$29/mo</div>
+          </div>
+          <div class="hc-stat">
+            <div class="hc-stat-left">
+              <div class="hc-dot" style="background:var(--emerald)"></div>
+              <div><div class="hc-stat-name">Inventory Control</div><div class="hc-stat-jp">在庫管理 · Warehouse</div></div>
+            </div>
+            <div class="hc-stat-val" style="color:var(--emerald)">$300+</div>
+          </div>
+          <div class="hc-stat">
+            <div class="hc-stat-left">
+              <div class="hc-dot" style="background:var(--violet)"></div>
+              <div><div class="hc-stat-name">Education Portal</div><div class="hc-stat-jp">学習管理 · Education</div></div>
+            </div>
+            <div class="hc-stat-val" style="color:var(--violet)">$400+</div>
+          </div>
+          <div class="hc-stat">
+            <div class="hc-stat-left">
+              <div class="hc-dot" style="background:var(--sky)"></div>
+              <div><div class="hc-stat-name">Digital Signage</div><div class="hc-stat-jp">サイネージ · Community</div></div>
+            </div>
+            <div class="hc-stat-val" style="color:var(--sky)">$200+</div>
+          </div>
+          <div class="hc-stat">
+            <div class="hc-stat-left">
+              <div class="hc-dot" style="background:var(--amber)"></div>
+              <div><div class="hc-stat-name">Community ERP</div><div class="hc-stat-jp">コミュニティERP</div></div>
+            </div>
+            <div class="hc-stat-val" style="color:var(--amber)">$300+</div>
+          </div>
+          <div class="hc-stat">
+            <div class="hc-stat-left">
+              <div class="hc-dot" style="background:var(--rose)"></div>
+              <div><div class="hc-stat-name">Community Platform</div><div class="hc-stat-jp">情報プラットフォーム</div></div>
+            </div>
+            <div class="hc-stat-val" style="color:var(--rose)">$250+</div>
+          </div>
+        </div>
+        <div class="hc-note">JP · EN · ID supported · 3 market segments<br>All systems built & maintained from Japan · 日本拠点</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-band">
+  <div class="m-track">
+    <span class="m-chip" style="color:var(--indigo)"><span class="m-chip-dot" style="background:var(--indigo)"></span>QFlow · Quality Intelligence</span>
+    <span class="m-chip" style="color:var(--teal)"><span class="m-chip-dot" style="background:var(--teal)"></span>AI 5-Why · AIなぜなぜ分析</span>
+    <span class="m-chip" style="color:var(--lime)"><span class="m-chip-dot" style="background:var(--lime)"></span>Digital A3 · デジタルA3</span>
+    <span class="m-chip" style="color:var(--violet)"><span class="m-chip-dot" style="background:var(--violet)"></span>Education Portal · 学習管理</span>
+    <span class="m-chip" style="color:var(--amber)"><span class="m-chip-dot" style="background:var(--amber)"></span>Community ERP · コミュニティERP</span>
+    <span class="m-chip" style="color:var(--sky)"><span class="m-chip-dot" style="background:var(--sky)"></span>Digital Signage · デジタルサイネージ</span>
+    <span class="m-chip" style="color:var(--emerald)"><span class="m-chip-dot" style="background:var(--emerald)"></span>Inventory Control · 在庫管理</span>
+    <span class="m-chip" style="color:var(--rose)"><span class="m-chip-dot" style="background:var(--rose)"></span>Japan-based · 日本拠点</span>
+    <span class="m-chip" style="color:var(--indigo)"><span class="m-chip-dot" style="background:var(--indigo)"></span>QFlow · Quality Intelligence</span>
+    <span class="m-chip" style="color:var(--teal)"><span class="m-chip-dot" style="background:var(--teal)"></span>AI 5-Why · AIなぜなぜ分析</span>
+    <span class="m-chip" style="color:var(--lime)"><span class="m-chip-dot" style="background:var(--lime)"></span>Digital A3 · デジタルA3</span>
+    <span class="m-chip" style="color:var(--violet)"><span class="m-chip-dot" style="background:var(--violet)"></span>Education Portal · 学習管理</span>
+    <span class="m-chip" style="color:var(--amber)"><span class="m-chip-dot" style="background:var(--amber)"></span>Community ERP · コミュニティERP</span>
+    <span class="m-chip" style="color:var(--sky)"><span class="m-chip-dot" style="background:var(--sky)"></span>Digital Signage · デジタルサイネージ</span>
+    <span class="m-chip" style="color:var(--emerald)"><span class="m-chip-dot" style="background:var(--emerald)"></span>Inventory Control · 在庫管理</span>
+    <span class="m-chip" style="color:var(--rose)"><span class="m-chip-dot" style="background:var(--rose)"></span>Japan-based · 日本拠点</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section sr" id="products">
+  <div class="container">
+    <div class="s-eye">Products & Systems</div>
+    <h2 class="s-h">Six systems.<br>Three markets.</h2>
+    <p class="s-h-jp">6つのシステム。3つの市場。</p>
+    <p class="s-p">Each product solves a specific, real problem — not a generic template with a new name.</p>
+    <p class="s-p-jp">それぞれのプロダクトは、具体的な課題を解決するために設計されています。</p>
+
+    <div class="prod-grid">
+
+      <!-- QFlow FEATURED -->
+      <div class="pc pc--feat" style="--pc-color:var(--indigo)">
+        <div class="pc-body">
+          <div class="feat-badge"><span class="fd"></span> Flagship Product · フラッグシップ</div>
+          <div class="pc-seg" style="--pc-color:var(--indigo)">🏭 Manufacturing · 製造業</div>
+          <div class="pc-name" style="font-size:1.5rem;margin-bottom:5px">QFlow</div>
+          <div class="pc-name-jp" style="margin-bottom:16px">品質インテリジェンス・プラットフォーム · Quality Intelligence Platform</div>
+          <p class="pc-desc" style="font-size:.9rem">AI-powered quality management system for manufacturing teams. Replaces Excel defect logs with 1-click 5-Why analysis, digital A3 reports, live KPI dashboard, and Poka-Yoke AI evaluator.</p>
+          <p class="pc-desc-jp">製造業QAチーム向けAI搭載品質管理システム。ExcelをAI自動分析・デジタルA3・KPIダッシュボードに置き換えます。</p>
+          <div class="pc-langs" style="margin-top:16px">
+            <span class="pc-lang">🇯🇵 JP</span><span class="pc-lang">🇮🇩 ID</span><span class="pc-lang">🇬🇧 EN</span>
+          </div>
+          <div class="pc-foot" style="border-top:none;padding-top:20px;margin-top:18px">
+            <div>
+              <div class="pc-price-main">From $29 / month</div>
+              <div class="pc-price-sub">¥4,500/月 · Rp 450rb/bln · Subscription</div>
+            </div>
+            <a href="QFlow_LandingPage.html" class="pc-btn" style="background:var(--indigo);color:#fff;border-color:var(--indigo)">See Details →</a>
+          </div>
+        </div>
+        <div class="pc-visual">
+          <div class="vs"><div class="vs-val" style="color:var(--indigo)">80%</div><div class="vs-lbl">Less reporting time</div><div class="vs-jp">レポート時間削減</div></div>
+          <div class="vs-div"></div>
+          <div class="vs"><div class="vs-val" style="color:var(--teal)">1×</div><div class="vs-lbl">Click — AI root cause</div><div class="vs-jp">AIなぜなぜ分析</div></div>
+          <div class="vs-div"></div>
+          <div class="vs"><div class="vs-val" style="color:var(--violet)">6</div><div class="vs-lbl">AI features built-in</div><div class="vs-jp">AI機能内蔵</div></div>
+        </div>
+      </div>
+
+      <!-- Inventory -->
+      <div class="pc sr d1" style="--pc-color:var(--emerald)">
+        <div class="pc-top"><div class="pc-icon">📦</div><div class="pc-langs"><span class="pc-lang">🇯🇵 JP</span><span class="pc-lang">🇬🇧 EN</span></div></div>
+        <div class="pc-seg" style="--pc-color:var(--emerald)">🏭 Manufacturing · Warehouse</div>
+        <div class="pc-name">Inventory Control</div><div class="pc-name-jp">在庫管理システム</div>
+        <p class="pc-desc">Integrated stock management for tracking inbound/outbound goods, warehouse optimization, and automated inventory reports. Built for factories and distribution centers.</p>
+        <p class="pc-desc-jp">入出庫追跡・倉庫最適化・自動在庫レポートを統合した在庫管理システム。</p>
+        <div class="pc-foot">
+          <div><div class="pc-price-main">From $300</div><div class="pc-price-sub">Setup fee · +$30/mo maintenance</div></div>
+          <button class="pc-btn" onclick="openContact('Inventory Control')">Inquire →</button>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="pc sr d2" style="--pc-color:var(--violet)">
+        <div class="pc-top"><div class="pc-icon">📚</div><div class="pc-langs"><span class="pc-lang">🇯🇵 JP</span><span class="pc-lang">🇬🇧 EN</span></div></div>
+        <div class="pc-seg" style="--pc-color:var(--violet)">📚 Education · Learning Center</div>
+        <div class="pc-name">Education Portal</div><div class="pc-name-jp">学習管理ポータル</div>
+        <p class="pc-desc">Academic management portal for learning institutions in Japan. Student history tracking, tuition billing, educator communication, and progress reporting — in one place.</p>
+        <p class="pc-desc-jp">日本の教育機関向け学習管理ポータル。生徒履歴・請求管理・進捗レポートを一元化。</p>
+        <div class="pc-foot">
+          <div><div class="pc-price-main">From $400</div><div class="pc-price-sub">Setup fee · +$40/mo maintenance</div></div>
+          <button class="pc-btn" onclick="openContact('Education Portal')">Inquire →</button>
+        </div>
+      </div>
+
+      <!-- Signage -->
+      <div class="pc sr" style="--pc-color:var(--sky)">
+        <div class="pc-top"><div class="pc-icon">📺</div><div class="pc-langs"><span class="pc-lang">🇯🇵 JP</span><span class="pc-lang">🇬🇧 EN</span></div></div>
+        <div class="pc-seg" style="--pc-color:var(--sky)">🕌 Community · Mosque · Office</div>
+        <div class="pc-name">Digital Signage</div><div class="pc-name-jp">デジタルサイネージ</div>
+        <p class="pc-desc">Web-based interactive display system. Prayer time schedules, announcements, infographics — rendered on any TV or monitor. No additional hardware required.</p>
+        <p class="pc-desc-jp">Webベースのデジタルサイネージ。礼拝時刻・お知らせ・インフォグラフィックをTV/モニターに表示。追加機材不要。</p>
+        <div class="pc-foot">
+          <div><div class="pc-price-main">From $200</div><div class="pc-price-sub">Setup fee · +$20/mo maintenance</div></div>
+          <button class="pc-btn" onclick="openContact('Digital Signage')">Inquire →</button>
+        </div>
+      </div>
+
+      <!-- ERP -->
+      <div class="pc sr d1" style="--pc-color:var(--amber)">
+        <div class="pc-top"><div class="pc-icon">🕌</div><div class="pc-langs"><span class="pc-lang">🇯🇵 JP</span><span class="pc-lang">🇬🇧 EN</span></div></div>
+        <div class="pc-seg" style="--pc-color:var(--amber)">🕌 Mosque · Community Org.</div>
+        <div class="pc-name">Community ERP</div><div class="pc-name-jp">コミュニティERPシステム</div>
+        <p class="pc-desc">Financial management system for mosques and community organizations. Transparent cash flow, donor management, asset inventory, and automated monthly reports.</p>
+        <p class="pc-desc-jp">モスク・コミュニティ団体向け財務管理システム。現金フロー・寄付者管理・資産台帳・月次レポート自動生成。</p>
+        <div class="pc-foot">
+          <div><div class="pc-price-main">From $300</div><div class="pc-price-sub">Setup fee · flexible for non-profit</div></div>
+          <button class="pc-btn" onclick="openContact('Community ERP')">Inquire →</button>
+        </div>
+      </div>
+
+      <!-- Community Platform -->
+      <div class="pc sr d2" style="--pc-color:var(--rose)">
+        <div class="pc-top"><div class="pc-icon">🌙</div><div class="pc-langs"><span class="pc-lang">🇯🇵 JP</span><span class="pc-lang">🇬🇧 EN</span></div></div>
+        <div class="pc-seg" style="--pc-color:var(--rose)">🕌 Muslim Community · Japan</div>
+        <div class="pc-name">Community Platform</div><div class="pc-name-jp">コミュニティ情報プラットフォーム</div>
+        <p class="pc-desc">Unified information platform for Muslim communities in Japan. Study schedules, activity management, announcements, and member communication — multilingual portal.</p>
+        <p class="pc-desc-jp">日本のムスリムコミュニティ向け統合情報プラットフォーム。学習・活動・お知らせ・連絡を一元化。多言語対応。</p>
+        <div class="pc-foot">
+          <div><div class="pc-price-main">From $250</div><div class="pc-price-sub">Setup fee · waqf / grant available</div></div>
+          <button class="pc-btn" onclick="openContact('Community Platform')">Inquire →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="section section--alt sr" id="who">
+  <div class="container">
+    <div class="s-eye">Who We Serve</div>
+    <h2 class="s-h">Three segments.<br>One builder.</h2>
+    <p class="s-h-jp">3つのセグメント。1人のビルダー。</p>
+    <p class="s-p">A unique position: understanding Japanese industry, Muslim diaspora, and education systems simultaneously — from the inside.</p>
+    <p class="s-p-jp">日本の産業・ムスリムディアスポラ・教育システムを内側から理解する、稀有なポジション。</p>
+    <div class="who-grid">
+      <div class="wc">
+        <div class="wc-ico">🏭</div>
+        <div>
+          <div class="wc-title">Manufacturing & QA Teams</div>
+          <div class="wc-title-jp">製造業・品質管理チーム</div>
+          <p class="wc-desc">Indonesia/Japan manufacturers still tracking defects in Excel, needing an affordable QMS with AI-assisted root cause analysis and automated monthly reports.</p>
+          <p class="wc-desc-jp">Excelで不具合管理中の製造業チームに、AI搭載のQMSをリーズナブルな価格で。</p>
+        </div>
+      </div>
+      <div class="wc">
+        <div class="wc-ico">🕌</div>
+        <div>
+          <div class="wc-title">Mosques & Muslim Communities</div>
+          <div class="wc-title-jp">モスク・ムスリムコミュニティ</div>
+          <p class="wc-desc">Mosques and Muslim organizations in Japan or Indonesia needing transparent financial systems, digital signage, or a unified community platform.</p>
+          <p class="wc-desc-jp">日本・インドネシアのモスクや団体向けに、財務管理・デジタルサイネージ・情報プラットフォームを提供。</p>
+        </div>
+      </div>
+      <div class="wc">
+        <div class="wc-ico">📚</div>
+        <div>
+          <div class="wc-title">Education Institutions</div>
+          <div class="wc-title-jp">教育機関</div>
+          <p class="wc-desc">Schools, learning centers, and tutoring institutions — especially those in Japan or serving the Indonesian diaspora — needing simple but powerful academic management.</p>
+          <p class="wc-desc-jp">日本で活動する教育機関・学習塾向けに、シンプルかつ強力な学習管理システムを。</p>
+        </div>
+      </div>
+      <div class="wc">
+        <div class="wc-ico">🌏</div>
+        <div>
+          <div class="wc-title">Indonesia–Japan Cross-border</div>
+          <div class="wc-title-jp">インドネシア・日本間のビジネス</div>
+          <p class="wc-desc">Organizations operating across both countries needing bilingual systems built with genuine cultural context — not just translated interfaces.</p>
+          <p class="wc-desc-jp">両国で活動する組織向けに、文化的文脈を理解したバイリンガルシステムを。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section sr" id="contact">
+  <div class="container">
+    <div class="contact-wrap">
+      <div>
+        <div class="s-eye">Start a Conversation</div>
+        <h2 class="c-h">Have a problem<br>worth <em>solving?</em></h2>
+        <p class="c-h-jp">解決したい課題がありますか？</p>
+        <p class="c-sub">Tell me your situation. No pitch — I'll give you an honest answer whether one of my systems fits your problem or not.</p>
+        <p class="c-sub-jp">まずはご状況をお聞かせください。正直にお答えします — 合わなければそう言います。</p>
+        <div class="c-items">
+          <div class="c-item"><div class="c-ico">✉️</div><a href="mailto:wahyusetiawan1402@gmail.com">wahyu@kakehashi.works</a></div>
+          <div class="c-item"><div class="c-ico">💬</div><span>WhatsApp: +62 xxx-xxxx-xxxx</span></div>
+          <div class="c-item"><div class="c-ico">💼</div><a href="https://linkedin.com/in/wahyu-setiawan-jp" target="_blank">linkedin.com/in/wahyu-setiawan-jp</a></div>
+          <div class="c-item"><div class="c-ico">🇯🇵</div><span>Based in Japan</span></div>
+        </div>
+      </div>
+      <div class="c-form">
+        <div class="cf-title">Send a Message</div>
+        <div class="cf-sub">お問い合わせ · メッセージを送る</div>
+        <form id="contactForm" onsubmit="submitForm(event)">
+          <div class="f-row"><label class="f-lbl">Name <span class="jp">お名前</span></label><input class="f-inp" type="text" placeholder="Tanaka Hiroshi / Budi Santoso" required></div>
+          <div class="f-row"><label class="f-lbl">Email</label><input class="f-inp" type="email" placeholder="name@company.com" required></div>
+          <div class="f-row">
+            <label class="f-lbl">Product of interest <span class="jp">ご興味のある製品</span></label>
+            <select class="f-inp f-sel" id="productSelect" required>
+              <option value="" disabled selected>Select a product · 製品を選択</option>
+              <option>QFlow — Quality Management</option>
+              <option>Inventory Control</option>
+              <option>Education Portal</option>
+              <option>Digital Signage</option>
+              <option>Community ERP</option>
+              <option>Community Platform</option>
+              <option>Other / その他</option>
+            </select>
+          </div>
+          <div class="f-row"><label class="f-lbl">Message <span class="jp">メッセージ</span></label><textarea class="f-inp" rows="3" placeholder="Briefly describe your situation...&#10;状況を簡単にご説明ください..."></textarea></div>
+          <button type="submit" class="f-sub">Send Message · 送信する →</button>
+          <p class="f-note">Response within 24 hours · 24時間以内にご返信します</p>
+        </form>
+        <div class="f-ok" id="formOk">
+          <div class="ico">✅</div>
+          <h3>Message sent!</h3>
+          <p>I'll get back to you within 24 hours.</p>
+          <p class="jp">24時間以内にご連絡いたします。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-in">
+    <div class="foot-logo">
+      <div class="foot-mark">KW</div>
+      <div>
+        <div class="foot-name">Kakehashi<span> Works</span></div>
+        <div class="foot-sub">橋渡し · 架け橋デジタルシステム</div>
+      </div>
+    </div>
+    <div class="foot-copy">© 2026 Kakehashi Works · Wahyu Setiawan · Japan-based</div>
+    <div class="foot-links">
+      <a href="#products">Products</a>
+      <a href="#who">Who We Serve</a>
+      <a href="#contact">Contact</a>
+      <a href="https://portofolio-delta-eight-88.vercel.app" target="_blank">Portfolio ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40)
+},{passive:true});
+
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}});
+},{threshold:0.08});
+document.querySelectorAll('.sr').forEach(el=>obs.observe(el));
+
+function openContact(p){
+  document.getElementById('productSelect').value=p;
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>document.getElementById('contactForm').querySelector('input').focus(),600);
+}
+
+function submitForm(e){
+  e.preventDefault();
+  document.getElementById('contactForm').style.display='none';
+  document.getElementById('formOk').style.display='block';
+}
+</script>
+</body>
+</html>
